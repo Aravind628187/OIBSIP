@@ -1,0 +1,7 @@
+{
+  "name": "crustcraft-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev":"node --watch-path=src src/index.js","start":"node src/index.js","build":"node --check src/index.js && node --check src/routes/api.js && node --check src/data/seed.js","check":"npm run build","seed":"node src/data/seed.js"},
+  "dependencies": {"bcryptjs":"^3.0.2","cors":"^2.8.5","dotenv":"^16.5.0","express":"^5.1.0","jsonwebtoken":"^9.0.2","mongoose":"^8.14.1","node-cron":"^4.0.5","nodemailer":"9.0.3","razorpay":"^2.9.6","socket.io":"^4.8.1"}
+}
