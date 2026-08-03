@@ -14,8 +14,8 @@ async function seed(){
   await Pizza.insertMany(names.map((name,index)=>({name,slug:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),description:'Slow-fermented artisan crust with premium toppings and our house-made sauce.',category:index>8&&index<14||index>24&&index<29?'Non-Vegetarian':'Vegetarian',price:249+(index%6)*55,discountPrice:index%3===0?229+(index%6)*50:null,image:photo(ids[index%ids.length],index),gallery:[photo(ids[index%ids.length],index),photo(ids[(index+4)%ids.length],index+30),photo(ids[(index+8)%ids.length],index+60)],thumbnail:photo(ids[index%ids.length],index),categoryImage:photo(ids[(index+2)%ids.length],index+90),isVegetarian:!(index>8&&index<14||index>24&&index<29),sizes:['Regular','Medium','Large'],crusts:['Hand-Tossed','Thin Crust','Cheese Burst'],ingredients:['Mozzarella','House sauce','Herbs'],rating:4.2+(index%8)/10,reviewCount:48+index*17,featured:index<8})));
   await Ingredient.insertMany(ingredientNames.map((name,index)=>({name,image:photo(ids[(index+5)%ids.length],index+120),category:index<5?'Base':index<10?'Sauce':index<14?'Cheese':'Topping',price:index<10?0:25+(index%5)*15,stock:index%9===0?0:20+index*3,reorderLevel:12})));
   const demoUsers = [
-    { name: 'CrustCraft Admin', email: 'admin@crustcraft.in', phone: '+919876543210', password: 'Admin@12345', role: 'admin' },
-    { name: 'CrustCraft Member', email: 'member@crustcraft.in', phone: '+919876543211', password: 'Member@12345', role: 'user' },
+    { name: 'CrustCraft Admin', email: 'admin@crustcraft.in', phone: '+916281875741', password: 'Admin@12345', role: 'admin' },
+    { name: 'CrustCraft Member', email: 'member@crustcraft.in', phone: '+916281875741', password: 'Member@12345', role: 'user' },
   ];
   for (const demoUser of demoUsers) {
     if (!await User.exists({ email: demoUser.email })) {

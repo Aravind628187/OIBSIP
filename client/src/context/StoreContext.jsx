@@ -32,12 +32,19 @@ export function StoreProvider({ children }) {
 
   const addToCart = (pizza, options = {}) => {
     const size = options.size || 'Medium';
-    const cartKey = `${pizza.id}-${size}`;
+    const customizations = options.customizations || options.customization || pizza.customizations || pizza.customization;
+    const toppings = options.toppings || customizations?.toppings || pizza.toppings || [];
+    const cartKey = `${pizza.id}-${size}-${JSON.stringify({ toppings, customizations })}`;
+    const quantity = Math.max(1, Number(options.quantity) || 1);
     setCart((items) => {
       const found = items.find((item) => item.cartKey === cartKey);
-      return found ? items.map((item) => item.cartKey === cartKey ? { ...item, quantity: item.quantity + 1 } : item) : [...items, { ...pizza, cartKey, size, quantity: 1 }];
+      return found ? items.map((item) => item.cartKey === cartKey ? { ...item, quantity: item.quantity + quantity } : item) : [...items, { ...pizza, cartKey, size, quantity, toppings, customizations }];
     });
-    toast.success(`${pizza.name} added to your craft box`);
+    if (!options.silent) toast.success(`${pizza.name} added to your craft box`);
+  };
+  const reorder = (order) => {
+    (order.items || []).forEach((item) => addToCart({ id: item.pizza || `reorder-${item.name}`, name: item.name, image: item.image, price: item.price, description: 'Reordered from your CrustCraft history.' }, { size: item.size, quantity: item.quantity, customization: item.customization, toppings: item.toppings, silent: true }));
+    toast.success('Order added to your craft box');
   };
   const updateQuantity = (cartKey, quantity) => setCart((items) => quantity < 1 ? items.filter((item) => item.cartKey !== cartKey) : items.map((item) => item.cartKey === cartKey ? { ...item, quantity } : item));
   const toggleFavorite = (id) => setFavorites((items) => items.includes(id) ? items.filter((value) => value !== id) : [...items, id]);
@@ -59,7 +66,7 @@ export function StoreProvider({ children }) {
     return data;
   };
   const clearCart = () => setCart([]);
-  const value = useMemo(() => ({ cart, favorites, user, activeOrder, addToCart, updateQuantity, toggleFavorite, authenticate, logout, createOrder, clearCart }), [cart, favorites, user, activeOrder]);
+  const value = useMemo(() => ({ cart, favorites, user, activeOrder, addToCart, reorder, updateQuantity, toggleFavorite, authenticate, logout, createOrder, clearCart }), [cart, favorites, user, activeOrder]);
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 

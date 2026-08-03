@@ -50,7 +50,7 @@ export function Checkout() {
     const deliveryFee = total >= 599 ? 0 : 49;
     try {
       const order = await createOrder({
-        items: cart.map((item) => ({ name: item.name, image: item.image, size: item.size, quantity: item.quantity, price: item.discountPrice || item.price, customization: item.id.startsWith?.('custom-') ? item : undefined })),
+        items: cart.map((item) => ({ name: item.name, image: item.image, size: item.size, quantity: item.quantity, price: item.discountPrice || item.price, toppings: item.toppings || [], customization: item.customizations || item.customization || (item.id.startsWith?.('custom-') ? item : undefined) })),
         address: { name: values.get('name'), phone: values.get('phone'), line1: values.get('address'), city: values.get('city'), pincode: values.get('pincode') },
         payment: { method: values.get('payment'), status: values.get('payment') === 'cod' ? 'pending' : 'mock-approved' },
         subtotal: total, tax, deliveryFee, total: total + tax + deliveryFee,
